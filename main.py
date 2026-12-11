@@ -28,6 +28,12 @@ def check(line: str) -> None:
     assert len(terminators) == 1, f"expected one sentence, got {len(terminators)}"
     for ingredient in ("chicken thighs", "butter", "lemon"):
         assert ingredient in line, f"missing ingredient: {ingredient}"
+    # Typographic hygiene: the single sentence should close with exactly
+    # one period (no ".." or trailing punctuation pile-up) and use single
+    # spaces throughout, so the line reads cleanly wherever it is pasted.
+    assert line.endswith("."), "line must end with a single period"
+    assert not line.endswith(".."), "line must not end with a double period"
+    assert "  " not in line, "line must not contain double spaces"
 
 
 def main() -> None:
